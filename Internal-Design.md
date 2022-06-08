@@ -23,6 +23,10 @@ to construct and validate the user's input parameters. These classes are convert
 into dictionaries via a call to `InputParameters.dict()` and the resulting dictionary
 is passed to the requests library to send off the API request.
 
+Sometimes the output type will change depending on one of the input parameters.
+To handle this, the **InputParameters** class shall have a function `get_output_type()`
+which will return the expected result type.
+
 ## Output Parameters
 Since every API endpoint may have a different kind of response (binary, string, json, etc.)
 the API must decide how to handle the result request. To handle this there shall be an enum `OutputType`
