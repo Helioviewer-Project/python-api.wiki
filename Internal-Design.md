@@ -40,10 +40,6 @@ This is expected to be the most common use case.
 ### OutputType.Json
 The JSON from the api response will be parsed into a python dictionary representing the json data.
 
-### OutputType.File
-The resulting data will be saved to a file specified in the input parameters
-
-
 
 ## Directory Structure
 ```
