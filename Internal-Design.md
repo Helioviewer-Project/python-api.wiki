@@ -12,34 +12,49 @@ the input parameters, and the expected output type. Using this information, the
 HTTP Requester will be able to perform the request and coerce the result into the
 desired type.
 
-![API Request Flow](http://www.plantuml.com/plantuml/png/TOp1gi8m44Nt-OhGrNkB_e0BgGj5GR3KkYuX6Sj0ciPaPj6_DzQLCMw6kPTpJnD91UB92crLZ7BlZ9_HKQk2ce0WHF5ToOsyTUTq8mLqOvdOjITvzQ3nZbeU4ApveHg11WxsxpyN5hYPoJCDj7XO-SkQ-nJB6uEQ4lX-S7OgB49e3Dg2h8vztyeE7WoHghoDR5DPijRrDjz-nXUHUHfmXYVx1000)
+## Request Flow
+![API Request Flow](http://www.plantuml.com/plantuml/png/ROx1Ii0m38RlVOgmanxs0Xva8iWyENJtKR8uYjrQqrGOuhkREHYiyrBw9L__lqqIov9dRz3RbA3zYcjdsSuanCcS4UuWizSp2RjbkcuVkcTuYuJktI4yEVBZFn4JoH2on2o3h95kRdNsyiUzujKV7OfA-yM5nV9gJBJuOIS234pmRT0nUeAgxViENkapKvBgc6wvy1Y8KPzNviSS6_smwYbxjSlckhul0y-u6qLumPjphcbe6VFiVm40)
+
+Each request starts with a set of Input Parameters. The `HvpyParameters` class defines
+the metadata needed for an API request. It contains the input parameters, API URL, and
+the expected output type for the request. Using this information, the module core may
+take that information to perform the HTTP request and parse the result into the expected
+type.
 
 # Input Parameters
 In order to handle input validation and to define the parameters for each endpoint, we've
 chosen to use [pydantic](https://pydantic-docs.helpmanual.io/) to handle definitions
 for API input parameters.
 
-Every API endpoint has an **InputParameters** class which inherit `HvpyParameters`. These classes use pydantic
+Every API endpoint has an **InputParameters** class which will inherit `HvpyParameters`. These classes use pydantic
 to construct and validate the user's input parameters. These classes are converted
 into dictionaries via a call to `InputParameters.dict()` and the resulting dictionary
 is passed to the requests library to send off the API request.
+
+Note: An instance of `HvpyParameters` behaves much like a dictionary, and may be passed
+directly to the `requests` module as-is. However, to have more control over the input parameters, and
+to overcome some limitations of pydantic (mainly allowing "json" to be a field name), we
+have chosen to use dict() as a way to extract and manipulate the fields as-needed.
 
 `HvpyParameters` defines this `dict()` function, and defines the interface to be used
 for all input parameter classes.
 
 Sometimes the output type may change depending on one of the input parameters.
+For example, see [getJP2Image](https://api.helioviewer.org/docs/v2/api/api_groups/jpeg2000.html#getjp2image)
+where the output may be binary, text, or JSON, depending on the input parameters.
 To handle this, `HvpyParameters` defines a function `get_output_type()`
 which will return the expected result type. By default, this function will
 return `OutputType.Raw`. Subclasses may override this to their desired output type.
 Options for `OutputType` follow.
 
-### OutputType.Raw
-Raw is best used for strings or binary data. The result from the API is given directly to the user.
-This is expected to be the most common use case.
+### OutputType.RAW
+Raw is best used for binary data. The result from the API is given directly to the user.
 
-### OutputType.Json
+### OutputType.JSON
 The JSON from the api response will be parsed into a python dictionary representing the json data.
 
+### OutputType.STRING
+The result from the API will be parsed as a utf-8 encoded string and will be returned as type `str`
 
 ## Directory Structure
 ```
