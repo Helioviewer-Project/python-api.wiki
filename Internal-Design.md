@@ -57,6 +57,18 @@ The JSON from the api response will be parsed into a python dictionary represent
 The result from the API will be parsed as a utf-8 encoded string and will be returned as type `str`
 
 ## Directory Structure
+
+# Front End vs. Back End
+Much of the design mentioned above is for internal use when adding new API endpoints or modifying internal behavior
+of this module. The internal design allows for ease of adding new APIs, validating input parameters, and keeping
+the code DRY.
+
+The actual front end that users will interface with lives in `facade.py` as it is the façade that hides this
+internal design. This module contains the API interface in it's simplest form. It is responsible for taking
+user input, constructing the `HvpyParameters` instance and passing it along to the core to perform the request.
+All this is expected to be roughly 3-4 lines of code to accomplish for each API endpoint.
+ 
+
 ```
 hvpy
 |-- __init__.py             # Exposes API functions and parameter classes
