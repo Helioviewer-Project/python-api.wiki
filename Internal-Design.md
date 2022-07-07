@@ -76,6 +76,7 @@ hvpy
 |-- facade.py               # Defines the front-end calls for the API functions
 |-- io.py                   # Contains the base InputParameters class and OutputType enum
 |-- parameters.py           # Contains imports of the endpoint class
+|-- utils.py                # Contains functions that are reused in multiple endpoints
 |-- api_groups              # Analogous to the Web API's api groups
     |-- jpeg2000            # Groups JPEG2000 API endpoints together
         |-- get_jp2_image.py  # Contains I/O parameters for getJp2Image
