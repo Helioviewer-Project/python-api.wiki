@@ -14,3 +14,18 @@
     - https://docs.sunpy.org/en/stable/generated/api/sunpy.physics.differential_rotation.diff_rot.html#sunpy.physics.differential_rotation.diff_rot
     - https://docs.sunpy.org/en/stable/_modules/sunpy/physics/differential_rotation.html#diff_rot
     - https://raw.githubusercontent.com/Helioviewer-Project/python-api/main/docs/api.rst
+
+# 14 July, 8:30 IST
+Work around for BASE URL
+`hvpy.set_api("localhost:8081/v2/")`
+
+    1. Environment
+    2. if no environment, then the default API
+    3. user can override both.
+pseudo-code:   
+    if the user specifies the URL: 
+       use that
+    else if there's URL in the environment, 
+       use that
+    else neither of the above, 
+       use default 
