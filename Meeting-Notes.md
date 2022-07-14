@@ -23,9 +23,11 @@ Work around for BASE URL
     2. if no environment, then the default API
     3. user can override both.
 pseudo-code:   
+```
     if the user specifies the URL: 
        use that
     else if there's URL in the environment, 
        use that
     else neither of the above, 
        use default 
+```
