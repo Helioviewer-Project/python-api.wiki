@@ -16,7 +16,7 @@
     - https://raw.githubusercontent.com/Helioviewer-Project/python-api/main/docs/api.rst
 
 # 14 July, 8:30 IST
-Work around for BASE URL
+Work around for the ability to switch the BASE URL by the user.
 `hvpy.set_api("localhost:8081/v2/")`
 
     1. Environment
