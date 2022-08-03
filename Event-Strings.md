@@ -1,1 +1,0 @@
-See event documentation [here](https://github.com/Helioviewer-Project/api/wiki/Event-Strings)
