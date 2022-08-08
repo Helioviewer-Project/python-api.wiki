@@ -83,7 +83,7 @@ hvpy
         |-- get_jp2_header.py # Contains I/O parameters for getJp2Header
         |-- etc...
     |-- movies
-        |-- queueo_movie.py   # Contains I/O parameters for queueMovie
+        |-- queue_movie.py   # Contains I/O parameters for queueMovie
         |-- etc...
     |-- etc... # See https://api.helioviewer.org/docs/v2/api/index.html for all API groups
      
